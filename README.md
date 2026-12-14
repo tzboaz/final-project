@@ -4,6 +4,8 @@ B.Sc. final project in Electrical & Electronics Engineering, Jerusalem College o
 
 A measurement system that injects a wideband **Sinc current pulse (1 kHz – 3 MHz)** into a multi-layer material through coplanar electrodes, samples the resulting voltage drop, and extracts the **dielectric constant of each layer separately**, including the inner layer, without touching it.
 
+📄 **[Full project report (PDF, Hebrew)](docs/final-report.pdf)** · **[Poster (PDF)](docs/poster.pdf)**
+
 The motivating application is assessing the quality of a **blood unit inside its sealed bag**. Today, a unit's usability is decided only by a fixed expiration date, so many good units are thrown away.
 
 ![System block diagram](docs/images/system-block-diagram.png)
@@ -23,7 +25,7 @@ The motivating application is assessing the quality of a **blood unit inside its
 |---|---|
 | [`dac/`](dac/) | Excitation path: waveform ROM playback, DAC clocking, SPI driver for the MCP4131 digital potentiometer that sets the DAC full-scale current |
 | [`adc/`](adc/) | Acquisition path: AD8284 SPI configuration, sample capture to BRAM, UART link to the PC, MATLAB receiver script |
-| [`docs/`](docs/) | Project poster and figures |
+| [`docs/`](docs/) | [Full project report](docs/final-report.pdf) (Hebrew, with English abstract), [poster](docs/poster.pdf) and figures |
 
 The DAC and ADC run on **two separate Basys 3 boards**. The Basys 3 exposes only 32 Pmod I/O pins, while the ADC interface needs 21 pins and the DAC interface needs 19.
 
