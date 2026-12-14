@@ -32,7 +32,7 @@ The DAC and ADC run on **two separate Basys 3 boards**. The Basys 3 exposes only
 
 ## Hardware: custom PCBs
 
-Two dedicated 2-layer PCBs ([KiCad sources](hardware/)) were designed in **KiCad** (schematic → ERC → footprints → placement → manual routing → DRC → Gerbers), manufactured, and hand-assembled. Hand soldering was combined with solder paste reflowed on a Voltera hot plate.
+Two dedicated 2-layer PCBs ([KiCad sources](hardware/) · schematics: [DAC](hardware/dac-board/dac-schematic.pdf), [ADC rev 2](hardware/adc-board-rev2/adc-rev2-schematic.pdf)) were designed in **KiCad** (schematic → ERC → footprints → placement → manual routing → DRC → Gerbers), manufactured, and hand-assembled. Hand soldering was combined with solder paste reflowed on a Voltera hot plate.
 
 | DAC board (AD9742) | ADC board (AD8284), rev 1 |
 |---|---|
