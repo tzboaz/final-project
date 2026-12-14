@@ -1,6 +1,6 @@
 # Multi-Layer Z — Non-Invasive Impedance Measurement of Multi-Layer Materials
 
-B.Sc. final project in Electrical & Electronics Engineering, Jerusalem College of Technology (JCT).
+B.Sc. final project in Electrical & Electronics Engineering, Lev Academic Center (Jerusalem College of Technology).
 
 A measurement system that injects a wideband **Sinc current pulse (1 kHz – 3 MHz)** into a multi-layer material through coplanar electrodes, samples the resulting voltage drop, and extracts the **dielectric constant of each layer separately**, including the inner layer, without touching it.
 
