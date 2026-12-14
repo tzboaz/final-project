@@ -1,0 +1,7 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "AD9742") (type "KiCad") (uri "${KIPRJMOD}/KiCADv6/DAC/2026-04-16_15-21-08.kicad_sym") (options "") (descr ""))
+	(lib (name "MCP4131") (type "KiCad") (uri "${KIPRJMOD}/KiCADv6/MCP/KiCADv6/2026-04-26_13-54-42.kicad_sym") (options "") (descr ""))
+	(lib (name "SW1") (type "KiCad") (uri "${KIPRJMOD}/KiCADv6/SW/KiCADv6/2026-04-26_14-07-07.kicad_sym") (options "") (descr ""))
+	(lib (name "COX") (type "KiCad") (uri "${KIPRJMOD}/KiCADv6/COX/KiCADv6/2025-11-06_11-10-55.kicad_sym") (options "") (descr ""))
+)

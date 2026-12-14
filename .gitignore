@@ -24,3 +24,9 @@ transcript
 # OS
 .DS_Store
 Thumbs.db
+# KiCad
+*-backups/
+.history/
+*.lck
+fp-info-cache
+*.kicad_prl

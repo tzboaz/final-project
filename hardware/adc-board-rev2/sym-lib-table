@@ -1,0 +1,6 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "AD8284") (type "KiCad") (uri "${KIPRJMOD}/foot/KiCADv6/KiCADv6/2025-11-25_11-15-48.kicad_sym") (options "") (descr ""))
+	(lib (name "Regulator1.8") (type "KiCad") (uri "${KIPRJMOD}/foot/LP/KiCADv6/2026-08-25_19-56-55.kicad_sym") (options "") (descr ""))
+	(lib (name "connector30") (type "KiCad") (uri "${KIPRJMOD}/foot/symbols and footprints/symbols and footprints/TSM-130-01-T-SV.kicad_sym") (options "") (descr ""))
+)
