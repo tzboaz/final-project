@@ -7,13 +7,11 @@ create_clock -name CLK_BOARD -period 10.000 -waveform {0 5} [get_ports CLK_BOARD
 ###############
 # Input Delay #
 ###############
-# הגדרת השהיית כניסה - עודכן ונוסף פורט ה-UART_RXD החדש
 set_input_delay 0 -clock CLK_BOARD -add_delay [get_ports {RESET_BTN SPI_START_BTN SAMPLING_START_BTN SW_IN* SW_PDWN ADC_DATA_IN* UART_RXD}]
 
 ################
 # Output Delay #
 ################
-# הגדרת השהיית יציאה עבור נוריות הסטטוס, ה-UART והממיר
 set_output_delay 0 -clock CLK_BOARD -add_delay [get_ports {LED_* ADC_PDWN_OUT ADC_AUX_OUT ADC_ZSEL_OUT ADC_MUX_SEL* ADC_CLK_OUT SPI_SCLK SPI_CS SPI_SDI UART_TXD}]
 
 ##############################
