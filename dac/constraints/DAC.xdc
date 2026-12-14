@@ -8,14 +8,14 @@ create_clock -name clk_in_100mhz -period 10.000 -waveform {0 5} [get_ports clk_i
 # Input Delay #
 ###############
 
-# הגדרת השהיית כניסה עבור פיני הבקרה והסוויטשים החדשים
+# Input delay for the control pins and switches
 set_input_delay 0 -clock clk_in_100mhz -add_delay [get_ports {reset mode_in sleep_in pot_init_btn pot_wiper_switches*}]
 
 ################
 # Output Delay #
 ################
  
-# הגדרת השהיית יציאה עבור קווי ה-DAC וקווי ה-SPI החדשים לפוטנציומטר
+# Output delay for the DAC lines and the potentiometer SPI lines
 set_output_delay 0 -clock clk_in_100mhz -add_delay [get_ports {dac_clk dac_data* mode_out sleep_out pot_init_done_out pot_sck pot_cs_n pot_sdi}]
 
 ##############################

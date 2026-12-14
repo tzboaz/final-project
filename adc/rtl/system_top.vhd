@@ -105,7 +105,7 @@ begin
     U0: clk_wiz_0 port map (
         clk_in1 => CLK_BOARD, clk_out1 => clk_10M_S, clk_out2 => clk_100M_S, locked => locked_S
     );
-	--האם נדרש להעביר לטופ לבל העליון? 
+	-- Clock forwarding to the ADC and SPI clock through ODDR primitives
     U1: ODDR port map ( Q => ADC_CLK_OUT, C => clk_10M_S, CE => '1', D1 => '1', D2 => '0', R => sys_reset_S, S => '0' );
     U2: ODDR port map ( Q => SPI_SCLK, C => clk_100M_S, CE => '1', D1 => sclk_internal_S, D2 => sclk_internal_S, R => '0', S => '0' );
 

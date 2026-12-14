@@ -44,6 +44,6 @@ FPGA design (Basys 3) that configures the **AD8284** ADC/AFE over SPI, captures 
 
 ## Known issues / notes
 
-- `tb/system_top_tb.vhd` was written for an earlier version of `system_top`. It maps a `UART_TXD` port and leaves out the newer debug outputs, so it needs updating before it compiles. Use `tb/tb_system_with_uart_top.vhd` for the full system.
+- All RTL and testbenches compile and elaborate in GHDL (VHDL-2008, with simulation models standing in for the Vivado IP cores).
 - `Master_spi.vhd`: a logic analyzer showed that the CS-high time between frames is shorter than recommended. A counter that enforces the minimum CS-high time is a planned improvement.
 - The hardware status is described in the [main README](../README.md#results). The rev-1 ADC board did not output data, so this path has been verified in simulation and with a test-pattern generator, but not end to end.

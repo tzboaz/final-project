@@ -14,7 +14,7 @@ end uart_tx;
 
 architecture rtl of uart_tx is
     signal clk_cnt : integer range 0 to BAUD_DIV-1 := 0;
-    signal bit_cnt : integer range 0 to 10 := 0; -- האם לא צריך עד ביט 9?
+    signal bit_cnt : integer range 0 to 10 := 0; -- 10 bits per frame: start + 8 data + stop
     signal shift_reg : std_logic_vector(9 downto 0) := (others => '1'); 
 begin
     process(clk)

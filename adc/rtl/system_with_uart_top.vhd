@@ -8,8 +8,8 @@ port (
     CLK_BOARD         : in  std_logic; 
     RESET_BTN         : in  std_logic; 
     
-    SPI_START_BTN     : in  std_logic;-- האם  לחווט לכפתןר אתחול הממיר השני (תלוי בזמנים) 
-	SAMPLING_START_BTN: in  std_logic; --האם לחווט לסיגנל הנגמר של אתחול הממיר השני
+    SPI_START_BTN     : in  std_logic;-- TODO: consider triggering from the DAC board's init (board-to-board sync)
+	SAMPLING_START_BTN: in  std_logic; -- TODO: consider triggering from the DAC board's init-done signal
     
     SW_IN0            : in  std_logic; 
     SW_IN1            : in  std_logic; 

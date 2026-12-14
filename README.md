@@ -70,6 +70,14 @@ Two dedicated 2-layer PCBs were designed in **KiCad** (schematic → ERC → foo
 
 VHDL · Xilinx Vivado (Clocking Wizard, Block Memory Generator) · KiCad · MATLAB · logic analyzer / PicoScope
 
+## My contribution
+
+*Boaz Tzelnik*
+
+- Designed both converter PCBs (AD9742 DAC board and AD8284 ADC board) in KiCad, from component selection and schematic to routing and Gerbers.
+- Wrote the FPGA (VHDL) interface logic for both boards: waveform playback, SPI configuration of the digital potentiometer and the ADC, sample capture to BRAM and the UART link to MATLAB.
+- Assembled the boards, brought them up in the lab, found the root cause of the ADC board failure and redesigned it (rev 2).
+
 ## Team
 
 Boaz Tzelnik, Yonatan Ramati, Hagai Dimnik. Supervisor: Dr. Marcelo David.

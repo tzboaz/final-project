@@ -8,21 +8,21 @@ end tb_uart_interface_top;
 
 architecture sim of tb_uart_interface_top is
 
-    -- 1. הגדרות זמן וקצב (מותאם ל-10MHz ול-115200 Baud)
+    -- 1. Timing: 10 MHz clock; BAUD_DIV is reduced from 87 to 5 to shorten the simulation
     constant CLK_PERIOD : time := 100 ns; 
     constant BAUD_DIV   : integer := 5;
-    constant BIT_TIME   : time := BAUD_DIV * CLK_PERIOD; -- זמן של ביט בודד ב-UART (כ-8.7 מיקרו-שניות)
+    constant BIT_TIME   : time := BAUD_DIV * CLK_PERIOD; -- duration of one UART bit (0.5 us with BAUD_DIV = 5)
 
-    -- 2. סיגנלים לחיבור הרכיב הנבדק (DUT)
+    -- 2. DUT signals
     signal clk_10m      : std_logic := '0';
     signal sys_reset    : std_logic := '0';
-    signal uart_rxd     : std_logic := '1'; -- מצב מנוחה של UART הוא '1'
+    signal uart_rxd     : std_logic := '1'; -- UART idle level is '1'
     signal uart_txd     : std_logic;
     signal memory_done  : std_logic := '0';
-    signal bram_dout    : std_logic_vector(11 downto 0) := x"A5C"; -- דגימת בדיקה ראשונה
+    signal bram_dout    : std_logic_vector(11 downto 0) := x"A5C"; -- first test sample
     signal bram_rd_en   : std_logic;
 
-    -- 3. פרוצדורה לדימוי המחשב - שולחת בייט טורית לפי תקן UART
+    -- 3. PC model: sends one byte serially (8N1)
     procedure send_uart_byte(
         constant data    : in std_logic_vector(7 downto 0);
         signal   rx_line : out std_logic
@@ -32,7 +32,7 @@ architecture sim of tb_uart_interface_top is
         wait for BIT_TIME; 
         
         for i in 0 to 7 loop
-            rx_line <= data(i);         -- Data Bits (נשלח מה-LSB ל-MSB)
+            rx_line <= data(i);         -- Data bits, LSB first
             wait for BIT_TIME; 
         end loop;
         
@@ -42,7 +42,7 @@ architecture sim of tb_uart_interface_top is
 
 begin
 
-    -- 4. יצירת שעון המערכת (10MHz)
+    -- 4. System clock (10 MHz)
     clk_process: process
     begin
         clk_10m <= '0';
@@ -51,11 +51,11 @@ begin
         wait for CLK_PERIOD / 2;
     end process;
 
-    -- 5. חיבור הרכיב שאנחנו בודקים (Device Under Test)
+    -- 5. Device under test
     DUT: entity work.uart_interface_top
         generic map (
             BAUD_DIV       => BAUD_DIV,
-            TARGET_SAMPLES => 2 -- נבדוק רק 2 דגימות כדי לחסוך זמן סימולציה
+            TARGET_SAMPLES => 2 -- only 2 samples to keep the simulation short
         )
         port map (
             CLK_10M     => clk_10m,
@@ -67,39 +67,39 @@ begin
             BRAM_RD_EN  => bram_rd_en
         );
 
-    -- 6. תהליך הסימולציה הראשי (Stimulus)
+    -- 6. Stimulus
     stim_proc: process
     begin
-        -- שלב א: ביצוע Reset חומרתי למערכת
+        -- Step A: reset
         report "Applying Reset..." severity note;
         sys_reset <= '1';
         wait for 150 ns;
         sys_reset <= '0';
         wait for 500 ns;
 
-        -- שלב ב: הזיכרון מודיע שהוא סיים לאסוף 10,000 דגימות
+        -- Step B: memory reports that sample capture is done
         report "Asserting MEMORY_DONE..." severity note;
         memory_done <= '1';
         wait for 500 ns;
 
-        -- שלב ג: המחשב שולח את התו 'S' (ערך הקסדצימלי 0x53) כדי להתחיל בקשה
+        -- Step C: the PC sends 'S' (0x53) to request the data
         report "PC Sending 'S' (0x53) to FPGA..." severity note;
         send_uart_byte(x"53", uart_rxd);
 
-        -- שלב ד: ממתינים לראות את תגובת ה-FPGA
-        -- ה-FPGA אמור להוציא את bram_rd_en ל-'1' ולשדר את ה-LSB (0x5C) ואחריו את ה-MSB (0x0A)
+        -- Step D: wait for the FPGA response
+        -- expected: bram_rd_en pulses, then LSB (0x5C) and MSB (0x0A) are transmitted
         wait for 2 ms; 
 
-        -- שלב ה: שינוי הדגימה בזיכרון בזמן שהמערכת רצה
-        -- מכיוון שהגדרנו TARGET_SAMPLES = 2, הבקר יבקש דגימה נוספת
+        -- Step E: change the memory output while running
+        -- with TARGET_SAMPLES = 2 the controller requests one more sample
         report "Simulating memory advancing to next sample..." severity note;
-        bram_dout <= x"F12"; -- דגימה שנייה לבדיקה
+        bram_dout <= x"F12"; -- second test sample
         
-        -- ממתינים לשידור הדגימה השנייה (0x12 ואז 0x0F)
+        -- wait for the second sample (0x12, then 0x0F)
         wait for 2 ms;
 
         report "Simulation Finished Successfully! Check the waveforms." severity note;
-        wait; -- עצירת הסימולציה
+        wait; -- end of stimulus
     end process;
 
 end sim;

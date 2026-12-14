@@ -25,7 +25,7 @@ architecture sim of system_top_tb is
     
     signal spi_sclk_s, spi_cs_s, spi_sdi_s : std_logic;
 
-    -- הגדרת זמן שעון (100MHz = 10ns)
+    -- Board clock period (100 MHz = 10 ns)
     constant CLK_PERIOD : time := 10 ns;
 
 begin
@@ -52,10 +52,12 @@ begin
         SPI_SCLK           => spi_sclk_s,
         SPI_CS             => spi_cs_s,
         SPI_SDI            => spi_sdi_s,
-        UART_TXD           => open
+        CLK_10M_OUT        => open,
+        SYS_RESET_OUT      => open,
+        BRAM_DOUT_OUT      => open
     );
 
-    -- יצירת שעון 100MHz
+    -- 100 MHz board clock
     clk_process : process
     begin
         clk_board_s <= '0';
@@ -64,36 +66,36 @@ begin
         wait for CLK_PERIOD/2;
     end process;
 
-    -- תרחיש בדיקה (Stimulus Process)
+    -- Stimulus
     stim_proc: process
     begin
-        -- שלב 1: איפוס המערכת
+        -- Step 1: reset
         reset_btn_s <= '1';
         wait for 100 ns;
         reset_btn_s <= '0';
         
-        -- המתנה להתייצבות ה-Clock Wizard (Locked)
-        -- בסימולציה זה לוקח כמה מיקרו-שניות
+        -- Wait for the Clocking Wizard to lock
+        -- (takes a few microseconds in simulation)
         wait for 5 us; 
         
-        -- שלב 2: הפעלת אתחול SPI (דימוי לחיצה על BTNL) [cite: 43-44]
+        -- Step 2: start the SPI configuration (BTNL press)
         spi_start_btn_s <= '1';
         wait for 100 ns;
         spi_start_btn_s <= '0';
         
-        -- המתנה לסיום רצף ה-SPI (6 רגיסטרים) [cite: 36, 54]
+        -- Wait for the SPI sequence (6 registers) to finish
         wait until led_spi_done_s = '1';
         wait for 1 us;
 
-        -- שלב 3: הפעלת איסוף נתונים (דימוי לחיצה על BTNU) [cite: 18]
+        -- Step 3: start sampling (BTNU press)
         sampling_start_btn_s <= '1';
         wait for 100 ns;
         sampling_start_btn_s <= '0';
         
-        -- שלב 4: הזרקת נתונים מדומים מה-ADC
-        -- נשתמש במונה פשוט כדי לראות שהערכים נכתבים לזיכרון
-        for i in 0 to 100 loop -- נדמה רק 100 דגימות לצורך הבדיקה
-            wait until falling_edge(adc_clk_out_s); -- הממיר דוגם בירידה [cite: 18]
+        -- Step 4: drive simulated ADC data
+        -- a simple counter makes it easy to see the values written to memory
+        for i in 0 to 100 loop -- 100 samples are enough for this check
+            wait until falling_edge(adc_clk_out_s); -- data changes on the falling edge of the ADC clock
             adc_data_in_s <= std_logic_vector(to_unsigned(i, 12));
         end loop;
 
