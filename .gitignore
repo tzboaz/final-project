@@ -1,0 +1,26 @@
+# Vivado
+*.jou
+*.log
+*.str
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+*.xpr.bak
+# GHDL / ModelSim
+*.cf
+*.o
+*.ghw
+*.vcd
+work/
+transcript
+*.wlf
+# MATLAB output
+*.xlsx
+*.asv
+# OS
+.DS_Store
+Thumbs.db
