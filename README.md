@@ -28,8 +28,6 @@ The motivating application is assessing the quality of a **blood unit inside its
 | [`hardware/`](hardware/) | KiCad projects (schematic + layout) for the DAC board and ADC board rev 2 |
 | [`docs/`](docs/) | [Full project report](docs/final-report.pdf) (Hebrew, with English abstract), [poster](docs/poster.pdf) and figures |
 
-The DAC and ADC run on **two separate Basys 3 boards**. The Basys 3 exposes only 32 Pmod I/O pins, while the ADC interface needs 21 pins and the DAC interface needs 19.
-
 ## Hardware: custom PCBs
 
 Two dedicated 2-layer PCBs ([KiCad sources](hardware/) · schematics: [DAC](hardware/dac-board/dac-schematic.pdf), [ADC rev 2](hardware/adc-board-rev2/adc-rev2-schematic.pdf)) were designed in **KiCad** (schematic → ERC → footprints → placement → manual routing → DRC → Gerbers), manufactured, and hand-assembled. Hand soldering was combined with solder paste reflowed on a Voltera hot plate.
