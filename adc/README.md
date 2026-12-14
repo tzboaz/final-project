@@ -44,6 +44,5 @@ FPGA design (Basys 3) that configures the **AD8284** ADC/AFE over SPI, captures 
 
 ## Known issues / notes
 
-- All RTL and testbenches compile and elaborate.
 - `Master_spi.vhd`: a logic analyzer showed that the CS-high time between frames is shorter than recommended. A counter that enforces the minimum CS-high time is a planned improvement.
 - The hardware status is described in the [main README](../README.md#results). The rev-1 ADC board did not output data, so this path has been verified in simulation and with a test-pattern generator, but not end to end.
